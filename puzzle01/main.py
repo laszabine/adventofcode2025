@@ -13,37 +13,48 @@ class State:
 
 def rotate(state: State, direction: str, clicks: int): 
     dial = state.dial 
+    stoppedAtZero = state.stoppedAtZero 
     passedZero = state.passedZero
 
-    # BEGIN ROMAN ###
+    # if clicks > 100, reduce down to clicks < 100 
     fullCycles = clicks // 100
-    passedZero = passedZero + fullCycles
+    passedZero += fullCycles
     clicks = clicks % 100
 
-    # END ROMAN ####
-
+    # now turn the wheel 
     if direction == "R": 
         dial += clicks 
     elif direction == "L": 
         dial -= clicks 
 
-    stoppedAtZero = state.stoppedAtZero 
-    if dial % 100 == 0:
+    # case 0: we went from 0 by n*100 clicks 
+    if state.dial == 0 and dial % 100 == 0: 
         stoppedAtZero += 1
-    
-    # case 1: stops at 0
-    # case 2: clicks > 100
-    # case 3: clicks < 100 and passes 0
+        dial = dial % 100
+        if fullCycles > 0: 
+            passedZero -= 1
 
-    if (dial <= 0 or 100 <= dial):
+    # case 1: start at 0
+        # we know we won't pass zero anymore 
+    elif state.dial == 0: 
+        # if we went L we need to 
+        dial = dial % 100 
+
+    # case 2: stop at 0
+        # we know we didn't pass zero 
+    elif dial % 100 == 0:
+        stoppedAtZero += 1
+        dial = dial % 100 # if we went R
+
+    # case 3: pass 0 
+        # we didn't start at 0 and won't stop at 0
+    elif (dial < 0 or 100 < dial):
         passedZero += 1 
         dial = dial % 100
 
-    if dial == 0 or state.dial == 0:
-    # if dial == 0:
-    # case 1: stops at 0 
-        if fullCycles > 0 or passedZero > 0: 
-            passedZero -= 1
+    # case 4: neither 
+    else: 
+        pass 
 
     newState = State(dial=dial, 
                      stoppedAtZero=stoppedAtZero, 
