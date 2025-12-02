@@ -26,13 +26,22 @@ def isValid(id: int) -> bool:
         else: 
             return True 
 
+def isValid2(id: int) -> bool: 
+    idAsStr = str(id) 
+    for sequenceLength in range(1, len(idAsStr)//2 + 1): # at least 2 repetitions 
+        sequence: str = idAsStr[ : sequenceLength ]
+        repetitions: int = len(idAsStr) // sequenceLength
+        if sequence * repetitions == idAsStr: 
+            return False 
+    return True 
+
 def main(): 
     input = read_file("puzzle02/input.txt")
     ids = splitInput(input)
     sumOfInvalidIds = sum([ 
         id 
         for id in ids 
-        if not isValid(id) 
+        if not isValid2(id) 
     ])
     print(f"The sum of invalid IDs is {sumOfInvalidIds}.")
 
