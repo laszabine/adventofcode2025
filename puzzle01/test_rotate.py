@@ -1,5 +1,5 @@
 import pytest
-from main import State, rotate, read_file
+from puzzle01.puzzle01 import State, rotate, read_file
 
 class DummyTest: 
     def test(self, input, action, result): 
